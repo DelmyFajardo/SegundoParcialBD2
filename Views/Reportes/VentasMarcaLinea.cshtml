@@ -1,0 +1,19 @@
+@model IEnumerable<TallerMecanico.Web.Models.VentaMarcaLinea>
+<div class="card shadow">
+    <div class="card-header bg-info text-white"><h4>Ventas por Marca y Línea</h4></div>
+    <div class="card-body">
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-4"><input type="date" name="inicio" class="form-control" required></div>
+            <div class="col-md-4"><input type="date" name="fin" class="form-control" required></div>
+            <div class="col-md-4"><button type="submit" class="btn btn-info w-100">Ver Reporte</button></div>
+        </form>
+        <table class="table">
+            <thead><tr><th>Marca</th><th>Línea</th><th>Total Ventas</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model) {
+                    <tr><td>@item.Marca</td><td>@item.Linea</td><td>@item.TotalVentas.ToString("C")</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

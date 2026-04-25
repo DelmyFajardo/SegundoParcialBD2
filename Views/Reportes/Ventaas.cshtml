@@ -1,0 +1,45 @@
+@model IEnumerable<TallerMecanico.Web.Models.SucursalVentas>
+
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0">Sucursales con más Ventas</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="Ventas" method="get" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label class="form-label">Fecha Inicio</label>
+                <input type="date" name="inicio" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Fecha Fin</label>
+                <input type="date" name="fin" class="form-control" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-info text-white w-100">Ver Ranking</button>
+            </div>
+        </form>
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table table-hover border">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mes</th>
+                        <th>Sucursal</th>
+                        <th class="text-center">Cant. Pedidos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Mes</td>
+                            <td>@item.NombreSucursal</td>
+                            <td class="text-center"><span class="badge rounded-pill bg-primary">@item.cantidad_De_Pedido</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
